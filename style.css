@@ -718,9 +718,14 @@ footer {
     color: white;
 }
 
+/* Для планшетов и ПК - центрируем кнопку и делаем уже */
 @media (min-width: 768px) {
     .map-button {
-        width: auto;
+        width: auto;  /* Убираем ширину 100% */
+        min-width: 200px;  /* Минимальная ширина */
+        margin-left: auto;  /* Центрирование */
+        margin-right: auto;  /* Центрирование */
+        display: flex;  /* Оставляем flex для центрирования содержимого */
     }
 }
 
@@ -731,19 +736,25 @@ footer {
 
 .message-photo img {
     width: 100%;
-    max-width: 250px; 
+    max-width: 250px;  /* Оставляем как было для мобильных */
     height: auto;
     border-radius: 4px;  
     object-fit: cover;
-    /* box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12); */
-    /* border: 1px solid rgba(135, 157, 144, 0.3);  */
     display: block;
     margin: 0 auto;
 }
 
+/* ТОЛЬКО ДЛЯ ПЛАНШЕТОВ И ПК - увеличиваем фото */
 @media (min-width: 768px) {
     .message-photo img {
-        max-width: 150px;  
+        max-width: 350px;  /* Увеличили только на планшетах и ПК */
+    }
+}
+
+/* ДЛЯ БОЛЬШИХ ЭКРАНОВ (ПК) - еще больше */
+@media (min-width: 1200px) {
+    .message-photo img {
+        max-width: 450px;  /* Еще больше на больших мониторах */
     }
 }
 
